@@ -145,9 +145,9 @@ function renderGame() {
   renderRivals(ctx, game, width, height);
   drawSpeedLines(ctx, width, height, game.speed / MAX_SPEED, game.frameId);
   if (game.offroad && game.speed > MAX_SPEED * 0.1) {
-    drawDust(ctx, width / 2, height * 0.97, width * 0.22, game.frameId);
+    drawDust(ctx, width / 2, height * 0.97, width * 0.24, game.frameId);
   }
-  drawPlayerCar(ctx, width / 2, height * 0.97, width * 0.22, game.braking, game.steer);
+  drawPlayerCar(ctx, width / 2, height * 0.97, width * 0.24, game.braking, game.steer);
   if (game.state === 'finished') {
     // dim the scene behind the result panel
     ctx.fillStyle = 'rgba(10, 10, 26, 0.35)';
@@ -195,6 +195,9 @@ function startGame() {
   const shot = params.get('shot');
   if (shot && applyShot(game, shot)) {
     hideResult();
+    // Screenshots: hide the small controls hint. At contact-sheet size it
+    // is unreadable clutter, and a frozen shot state needs no controls help.
+    document.getElementById('hint').style.display = 'none';
   }
   requestAnimationFrame(gameLoop);
 }

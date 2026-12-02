@@ -32,7 +32,8 @@ function applyShot(game, name) {
     placeRival(1, 2000, 0.45);
     placeRival(2, 2900, 0.05);
   } else if (name === 'play') {
-    // mid-race on the Coastal S-Bend, lap 2, chasing the blue GT
+    // mid-race on the Coastal S-Bend, lap 2, chasing the blue GT.
+    // The blue rival sits left-of-centre, clear of the minimap panel.
     game.position = 130 * SEGMENT_LENGTH;
     game.playerX = 0.3;
     game.speed = MAX_SPEED * 0.8;
@@ -41,12 +42,15 @@ function applyShot(game, name) {
     game.state = 'racing';
     game.goFlash = 0;
     game.totalDistance = trackLength + game.position;
-    placeRival(0, 1100, -0.2);
+    // The blue rival sits mid-distance, high enough on screen to clear
+    // the minimap panel at the bottom-left corner.
+    placeRival(0, 2200, 0.05);
     placeRival(1, 1600, 0.4);
     placeRival(2, 2700, -0.1);
   } else if (name === 'hairpin') {
-    // braking into the Hairpin Turn, lap 2, the field bunched up
-    game.position = 340 * SEGMENT_LENGTH;
+    // braking into the Hairpin Turn, lap 2, the field bunched up.
+    // Framed at the turn's entry so the whole hairpin bend is ahead.
+    game.position = 325 * SEGMENT_LENGTH;
     game.playerX = 0;
     game.speed = MAX_SPEED * 0.62;
     game.lap = 2;

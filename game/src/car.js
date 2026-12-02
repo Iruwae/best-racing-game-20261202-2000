@@ -100,14 +100,19 @@ function drawRivalCar(ctx, x, y, width, color, shape) {
   ctx.ellipse(0, 1, width * 0.5, height * 0.09, 0, 0, Math.PI * 2);
   ctx.fill();
   if (shape === 'open') {
-    // open-wheel: narrow body, exposed wheels, halo bar
+    // open-wheel: narrow body, exposed wheels, halo bar. The wheels sit
+    // close enough to overlap the body's edges, never floating free.
     ctx.fillStyle = '#101014';
     ctx.beginPath();
-    ctx.arc(-width * 0.48, -height * 0.18, width * 0.11, 0, Math.PI * 2);
+    ctx.arc(-width * 0.40, -height * 0.18, width * 0.12, 0, Math.PI * 2);
     ctx.fill();
     ctx.beginPath();
-    ctx.arc(width * 0.48, -height * 0.18, width * 0.11, 0, Math.PI * 2);
+    ctx.arc(width * 0.40, -height * 0.18, width * 0.12, 0, Math.PI * 2);
     ctx.fill();
+    // axle bar between the wheels, drawn before the body so the body
+    // covers its middle and the wheels read as attached to the car
+    ctx.fillStyle = '#101014';
+    ctx.fillRect(-width * 0.40, -height * 0.24, width * 0.80, height * 0.11);
     ctx.fillStyle = color;
     ctx.beginPath();
     ctx.moveTo(-width * 0.30, 0);

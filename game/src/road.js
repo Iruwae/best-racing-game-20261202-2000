@@ -96,7 +96,6 @@ function drawStartGantry(ctx, p1) {
   const roadW = p1.w;
   if (roadW < 60) return;
   const topY = p1.y - roadW * 0.42;
-  const fontSize = clamp(roadW * 0.08, 12, 30);
   ctx.fillStyle = '#222233';
   ctx.fillRect(p1.x - roadW * 1.15, topY, 10, p1.y - topY);
   ctx.fillRect(p1.x + roadW * 1.15 - 10, topY, 10, p1.y - topY);
@@ -106,10 +105,9 @@ function drawStartGantry(ctx, p1) {
     ctx.fillStyle = i % 2 === 0 ? '#111111' : '#ffffff';
     ctx.fillRect(p1.x - roadW * 1.15 + (roadW * 2.3 * i) / 16, topY - 26, (roadW * 2.3) / 16, 8);
   }
-  ctx.fillStyle = '#1b1b2a';
-  ctx.font = 'bold ' + Math.round(fontSize) + 'px sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText('SUNSET RIDGE GP', p1.x, topY - 9);
+  // No text on the gantry: a name drawn here crossed the checkered strip
+  // and collided with the GO! countdown, so the gantry stays a clean
+  // yellow bar with a checkered strip. The name lives in the page title.
 }
 
 function drawRoadSegment(ctx, width, segment) {
