@@ -1,8 +1,8 @@
-// main.ts — hands the Sunset Ridge GP entry in: copies game/ and screenshots/
-// from beside this file into the output directory and writes dossier.json
-// with buildDossier from vendor/makefun-game.ts. Deterministic: both grader
-// runs write identical bytes (no timestamps, no randomness in the output).
-import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+// The grader runs this as an unprivileged user with the output directory
+// mounted root-owned (mode 0777): files may be written inside it, but the
+// directory itself may not be removed, renamed or chmodded. So we only ever
+// clear the entries INSIDE the output directory, never the directory itself.
+import { cpSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier, DossierError } from './vendor/makefun-game.ts';
@@ -11,8 +11,10 @@ const repoRoot = dirname(fileURLToPath(import.meta.url));
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
 
 function copyEntry() {
-  rmSync(outputDir, { recursive: true, force: true });
   mkdirSync(outputDir, { recursive: true });
+  for (const entry of readdirSync(outputDir)) {
+    rmSync(join(outputDir, entry), { recursive: true, force: true });
+  }
   cpSync(join(repoRoot, 'game'), join(outputDir, 'game'), { recursive: true });
   cpSync(join(repoRoot, 'screenshots'), join(outputDir, 'screenshots'), { recursive: true });
 }
@@ -23,7 +25,7 @@ function writeDossier() {
     screenshots: { max: 4, max_bytes: 262144 },
     game_max_files: 993,
     game_max_bytes: 50331648,
-    game_path_max_bytes: 1000
+    game_path_max_bytes: 1000,
   });
   writeFileSync(join(outputDir, 'dossier.json'), dossier);
 }
@@ -33,8 +35,7 @@ try {
   writeDossier();
 } catch (error) {
   if (error instanceof DossierError) {
-    const limit = error.limit;
-    console.error('dossier refused: ' + error.message + (limit ? ' (limit: ' + limit + ')' : ''));
+    console.error('dossier refused: ' + error.message + (error.limit ? ' (limit: ' + error.limit + ')' : ''));
     process.exit(1);
   }
   throw error;
